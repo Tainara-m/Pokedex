@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pokédex interativa — explore os Pokémon, suas características, habilidades e evoluções.">
+    <meta name="keywords" content="Pokédex, Pokémon, PokéAPI, HTML, CSS, JavaScript">
+    <meta name="author" content="Tainara Martins">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Pokédex">
+    <meta property="og:description" content="Explore todos os Pokémon com informações detalhadas.">
+    <title>Pokédex</title>
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+    <link rel="manifest" href="assets/site.webmanifest">
+
+    <!-- Fonts preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/pokedex.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+</head>
+<body>
+    <main>
+        <header>
+            <img src="assets/logo.png" alt="Logo da Pokédex" width="72" height="72">
+            <h1>Pokédex</h1>
+        </header>
+
+        <section class="search-section" aria-label="Pesquisa de Pokémon">
+            <form class="search-form" role="search">
+                <div class="search">
+                    <label for="search">Pesquisar Pokémon</label>
+                    <input
+                        type="search"
+                        id="search"
+                        name="search"
+                        placeholder="Nome ou número do Pokémon…"
+                        autocomplete="off"
+                        autocorrect="off"
+                        spellcheck="false"
+                    >
+                    <button type="submit" class="btn-search">Buscar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="filter-section" id="filter-section" aria-label="Filtrar por tipo"></section>
+
+        <section
+            class="card-container"
+            id="card-container"
+            aria-label="Lista de Pokémon"
+            aria-live="polite"
+            aria-busy="true"
+        ></section>
+
+        <div class="load-more-container" role="group" aria-label="Ações">
+            <button id="load-more-btn" aria-label="Carregar mais Pokémon">Carregar mais</button>
+            <button id="reset-list-btn" class="reset-list-btn" aria-label="Reiniciar lista">Reiniciar lista</button>
+            <button id="back-to-top"   class="back-to-top hidden" aria-label="Voltar ao topo">↑ Topo</button>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="pokemon-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Detalhes do Pokémon">
+        <div class="modal-content">
+            <button id="close-modal" class="modal-close" aria-label="Fechar">✕</button>
+            <div id="modal-card"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
